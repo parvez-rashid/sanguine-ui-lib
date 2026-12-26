@@ -1,26 +1,32 @@
-:root {
-  --primary-color: #bc3f4a;
-  --grey: #d3d4d5;
-  --white: #ffffff;
-}
-
 .card-container {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 2rem;
+  align-items: stretch;
+  gap: 2.4rem;
+  width: 100%;
 }
 
 .card {
-  font-family: "Montserrat", sans-serif;
+  min-width: 0;
+  font-family: var(--font-body);
   position: relative;
-  font-size: 1.6rem;
+  color: var(--text-color);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
   height: max-content;
-  padding: 1.5rem;
+  padding: 2rem;
+  transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
+.card-container > .card:not(.card-horizontal) {
+  width: min(100%, 40rem);
+}
+
+.card-txt,
 .txt-card {
-  width: 40rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -28,7 +34,6 @@
 }
 
 .card-vertical {
-  width: 40rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -36,33 +41,64 @@
 }
 
 .card-horizontal {
-  width: 65rem;
+  width: min(100%, 65rem);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
+.card-container > .card.card-horizontal {
+  width: min(100%, 65rem);
+}
+
 .top-half {
   display: flex;
+  min-width: 0;
   gap: 1.5rem;
+}
+
+.top-half > * {
+  min-width: 0;
+}
+
+.img-wrapper {
+  flex: 0 1 45%;
+  min-width: 0;
+}
+
+.description {
+  flex: 1;
+  min-width: 0;
+}
+
+.img-wrapper img {
+  display: block;
+  max-width: 100%;
 }
 
 .btn-wrapper {
   display: flex;
   justify-content: space-between;
+  gap: 0.4rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
 }
 
 .btn-wrapper button {
-  font-size: 1.6rem;
-  padding: 4px 8px;
-  border-radius: 3px;
+  min-width: 3.6rem;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
   background: none;
   border: none;
   color: var(--primary-color);
+  transition: background-color 160ms ease;
 }
 
 .btn-wrapper button:hover {
-  background: var(--grey);
+  background: var(--primary-surface);
   cursor: pointer;
 }
 
@@ -76,9 +112,11 @@
   display: inline-block;
   background: var(--primary-color);
   color: var(--white);
-  font-weight: bold;
-  padding: 3px;
-  margin-top: 5px;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.8rem;
+  margin-top: 0.5rem;
 }
 
 .card-dismiss {
@@ -87,10 +125,12 @@
 
 .icon-dismiss {
   position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  padding: 3px 6px;
+  top: 1.2rem;
+  right: 1.2rem;
+  padding: 0.6rem 0.8rem;
   border-radius: 50%;
+  color: var(--muted-color);
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .icon-dismiss:hover {
@@ -109,19 +149,53 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: var(--grey);
-  opacity: 0.75;
+  border-radius: inherit;
+  background: rgba(36, 42, 50, 0.78);
+  color: var(--white);
   z-index: 2;
 }
 
 .box-shadow {
-  box-shadow: 0 0 7px 0 var(--grey);
+  box-shadow: var(--shadow-card);
+}
+
+.box-shadow:hover {
+  box-shadow: 0 1.4rem 3.4rem rgba(36, 42, 50, 0.14), 0 0.3rem 0.8rem rgba(36, 42, 50, 0.07);
+  transform: translateY(-2px);
 }
 
 .border-rad-md {
-  border-radius: 5px;
+  border-radius: 1rem;
 }
 
 .border-rad-sm {
-  border-radius: 3px;
+  border-radius: 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .card-container {
+    gap: 1.6rem;
+  }
+
+  .card-horizontal .top-half {
+    flex-direction: column;
+  }
+
+  .card-horizontal .img-wrapper {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: 22rem;
+    overflow: hidden;
+    border-radius: 0.8rem;
+  }
+
+  .card-horizontal .img-wrapper img {
+    display: block;
+    max-height: 22rem;
+  }
+
+  .btn-wrapper button {
+    min-width: 3rem;
+    padding: 0.5rem;
+  }
 }
