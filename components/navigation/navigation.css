@@ -1,10 +1,5 @@
-:root {
-  --primary-color: #bc3f4a;
-  --white: #f3f4f6;
-}
-
 .nav-logo {
-  font-family: "Monoton", cursive;
+  font-family: var(--font-display);
   font-size: 3rem;
   cursor: pointer;
 }
@@ -20,25 +15,27 @@
 
 .list-inline {
   display: flex;
+  flex-wrap: wrap;
   list-style-type: none;
-  gap: 2rem;
+  gap: 1.2rem 2rem;
 }
 
 .navigation {
-  font-family: "Montserrat", sans-serif;
-  font-size: 1.6rem;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1.6rem;
   box-shadow: 0 3px 3px 2px var(--white);
   color: var(--primary-color);
   text-decoration: none;
-  padding: 2.4rem 2rem;
+  padding: 1.6rem clamp(1.6rem, 4vw, 4rem);
 }
 
 .navigation-alt {
-  font-family: "Montserrat", sans-serif;
-  font-size: 1.6rem;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -57,4 +54,28 @@
 .options-alt {
   color: var(--white);
   text-align: right;
+}
+
+@media (max-width: 560px) {
+  .navigation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .navigation > ul {
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .navigation > ul {
+    font-size: var(--font-size-sm);
+  }
+
+  .navigation > ul li i {
+    display: none;
+  }
 }

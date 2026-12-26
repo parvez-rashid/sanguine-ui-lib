@@ -1,39 +1,90 @@
-:root {
-  --input-green: #16a34a;
-  --input-yellow: #facc15;
-  --input-red: #dc2626;
-  --input-black: #000000;
-}
-
 .input-container {
   display: flex;
   flex-direction: column;
-  width: 90%;
-  max-width: 50rem;
-  gap: 1.25rem;
-  padding: 2rem;
+  width: min(100%, 50rem);
+  gap: 0.8rem;
+  margin: 1rem auto;
+  padding: 2.4rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1.2rem;
+  background: var(--surface-color);
+  box-shadow: var(--shadow-card);
+}
+
+.input-container h2 {
+  margin-bottom: 0.6rem;
+  color: var(--text-color);
+  font-size: var(--font-size-xl);
 }
 
 .txt-box {
-  border: 1.5px solid var(--input-black);
-  padding: 1rem;
-  border-radius: 8px;
+  width: 100%;
+  border: 1px solid #aeb7c1;
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.7rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .pwd-box {
-  border: 1.5px solid var(--input-black);
-  padding: 1rem;
-  border-radius: 8px;
+  width: 100%;
+  border: 1px solid #aeb7c1;
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.7rem;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.txt-box::placeholder,
+.pwd-box::placeholder {
+  color: var(--muted-color);
+  opacity: 0.8;
+}
+
+.txt-box:focus,
+.pwd-box:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(188, 63, 74, 0.16);
+}
+
+.txt-box:focus:not(.success):not(.warning):not(.error),
+.pwd-box:focus:not(.success):not(.warning):not(.error) {
+  border-color: var(--primary-color);
 }
 
 .success {
-  border: 2px solid var(--input-green);
+  border: 2px solid var(--success-color);
 }
 
 .warning {
-  border: 2px solid var(--input-yellow);
+  border: 2px solid #c08312;
 }
 
 .error {
-  border: 2px solid var(--input-red);
+  border: 2px solid var(--danger-color);
+}
+
+.success:focus {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 3px rgba(22, 114, 67, 0.16);
+}
+
+.warning:focus {
+  border-color: #c08312;
+  box-shadow: 0 0 0 3px rgba(192, 131, 18, 0.18);
+}
+
+.error:focus {
+  border-color: var(--danger-color);
+  box-shadow: 0 0 0 3px rgba(167, 39, 53, 0.16);
+}
+
+@media (max-width: 480px) {
+  .input-container {
+    padding: 1.8rem;
+  }
 }
